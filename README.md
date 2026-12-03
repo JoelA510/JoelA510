@@ -3,9 +3,7 @@
   <img src="assets/banner-light.svg" alt="Joel Abraham. Operations, logistics, compliance, and systems automation." width="840">
 </picture>
 
-I build practical software for workflows where physical operations, systems of record, and compliance requirements have to stay aligned: export documentation, shipping data, scheduling, inventory integrity, defect tracking, audit evidence, and secure multi-tenant applications.
-
-Current positioning: Operations & Compliance Specialist — 15+ years of continuous hands-on operations across warehouse/freight logistics, global shipping compliance, and multi-campus facilities, now security-certified (Security+ · A+ · AWS CCP · ISC2 CC).
+I work in international shipping and trade compliance at Omron Robotics & Safety Technologies. I research export and import classifications, maintain JD Edwards item data and author controlled shipping documents. My personal software projects include AI Advocate and SquadLogic, both of which use Supabase PostgreSQL.
 
 - LinkedIn: https://linkedin.com/in/joel-abraham-cv
 - Portfolio: https://secureyour.tech
@@ -17,11 +15,11 @@ Current positioning: Operations & Compliance Specialist — 15+ years of continu
 
 | Area | What I work on |
 |---|---|
-| Export & trade compliance | HTSUS, Schedule B, ECCN classification; AES commodity data; carrier documentation workflows |
-| Operations systems | ERP/WMS data integrity, exception workflows, SOPs, reporting, handoff controls |
-| Business systems | SQL reporting, lookup tools and change logs, process automation, CSV/JSON workflows, reconciliation |
-| Secure application design | Supabase/Postgres, RLS, RBAC, auditability, migration safety, verification scripts |
-| AI-assisted development | Agent-directed builds under explicit architecture, schema, test, and safety constraints, and the checks that hold agents to them |
+| Export and import classification | Schedule B for U.S. exports, HTSUS for U.S. imports, ECCN/EAR99 research and license/NLR and SME determinations |
+| Shipping systems | JD Edwards, RFgen and label-printing workflows |
+| Operational tools | Change-logged Excel lookup and update tools, carton selection and shipping-document requirements |
+| Project databases | Supabase PostgreSQL in AI Advocate and SquadLogic |
+| Software development | AI-directed development with project-specific tests and review |
 
 ---
 
@@ -31,7 +29,7 @@ Agents write most of the code in these projects. My part is deciding what gets b
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/process-dark.svg">
-  <img src="assets/process-light.svg" alt="How a change ships, in six steps. One, define the workflow and how it fails. Two, agree a plan before a large change. Three, an agent writes the code under written rules. Four, automated gates: types, lint, tests, build. Five, an adversarial review separate from the author. Six, I approve the merge once every check is green. A failed gate or review sends the change back to the build step. Steps one, two and six are mine to decide." width="840">
+  <img src="assets/process-light.svg" alt="How a change ships: define the work, agree a plan, build, run checks, review, then merge under repository rules. Failed checks return to the build step." width="840">
 </picture>
 
 What separates this from prompting until something looks right:
@@ -60,15 +58,15 @@ Select a header to open its repository.
 <a href="https://github.com/JoelA510/FormWaypoint">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/card-formwaypoint-dark.svg">
-  <img src="assets/card-formwaypoint-light.svg" alt="FormWaypoint: export documentation that never leaves the machine" width="840">
+  <img src="assets/card-formwaypoint-light.svg" alt="FormWaypoint: export-document preparation" width="840">
 </picture>
 </a>
 
-Converts a combined Commercial Invoice & Packing List (CIPL) into a completed carrier Shipper's Letter of Instruction (SLI). The document is parsed locally and the carrier's own blank PDF is filled locally: no backend, no account, and no network call carrying shipment data. It runs in the browser or as a Windows desktop app, whose only network call downloads the public Schedule B dataset from census.gov.
+FormWaypoint prepares export documentation from invoice and packing-list information. It checks document totals and classification fields before producing unsigned carrier paperwork for a qualified person to review.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/formwaypoint-flow-dark.svg">
-  <img src="assets/formwaypoint-flow-light.svg" alt="FormWaypoint's flow, all on your machine: an invoice and packing list is read locally, checked against its printed totals, and used to fill the carrier's own blank form, producing a completed, unsigned form. If the figures do not sum back to the printed totals, no form is produced. No shipment data leaves the machine." width="840">
+  <img src="assets/formwaypoint-flow-light.svg" alt="FormWaypoint workflow: read invoice and packing-list data, check totals and prepare unsigned carrier paperwork." width="840">
 </picture>
 
 <details>
@@ -78,11 +76,10 @@ Converts a combined Commercial Invoice & Packing List (CIPL) into a completed ca
 - Download (Windows): https://formwaypoint.secureyour.tech/
 - Stack: TypeScript, React, Vite, Tailwind, `pdfjs-dist` / `pdf-lib`, IndexedDB, Vitest, Tauri 2 desktop shell
 - Inputs and carriers: three CIPL formats in; Nippon Express USA and CEVA Logistics SLI forms out, with continuation sheets for long shipments. FedEx Ship Manager and UPS WorldShip are served by a generated keying sheet rather than an import file, because per-installation import maps fail silently or transpose values.
-- Validation: every Schedule B number is checked against the U.S. Census Bureau AES commodity concordance (9,746 codes in the committed dataset) for ten digits, active status, and required unit of quantity. Quantities, weights, and values must sum back to the totals printed on the source document before anything is generated.
+- Validation: checks Schedule B entries against the Census concordance and reconciles quantities, weights and values with the source totals.
 - Dangerous goods by air: classifies lithium batteries from the operator's own answers (nothing starts pre-answered) and prepares a Shipper's Declaration for a qualified person to check and sign. That output is marked unverified: its figures come from course materials rather than the licensed IATA DGR, it has not been used for a real consignment, and downloads stay disabled until the operator acknowledges this.
 - What it refuses to do is the design: it never assigns EAR99 because no ECCN appeared, never assigns NLR because EAR99 was chosen, never converts an HTSUS number into a Schedule B number, never adopts a classification from a historical filing, never infers country of origin or hazmat/routed-export status, never treats a blank as zero, and never applies a signature. An export declaration is signed under penalty; a form that looks complete and is wrong is the worst thing this tool could produce.
-- Verification: 1,256 automated tests pass in a clean checkout (November 2026). A further 104 tests replay six real, manually processed shipments, with expected values taken from the SLIs actually filed; they run only where those documents are held locally and skip everywhere else.
-- Status: released (1.0.x, first published November 2026). Each successful main-branch desktop build publishes a portable Windows executable and a per-user installer to GitHub Releases.
+- Verification: the repository includes automated tests for parsing, reconciliation and carrier output.
 
 </details>
 
@@ -102,10 +99,9 @@ Production Expo/Supabase application for survivor-focused California legislation
 - Repo: https://github.com/JoelA510/AIAdvocate
 - Stack: Expo Router, React Native, Supabase, PostgreSQL, Edge Functions, pg_cron, pgvector, i18next, OpenAI summaries and embeddings
 - Data sources: as of November 2026, bill text, status, and history come from the California Legislature's public data archive, read by ranged requests into a 1+ GB zip from inside Edge Function limits. LegiScan is the fallback and OpenStates supplies legislators and votes.
-- Security/governance value: the public app uses anonymous sessions instead of accounts, and admin screens are web-only, a split CI enforces. Postgres RLS with locked-down RPCs, a shared rate gate on every external API call (also CI-enforced), and a [risk register](https://github.com/JoelA510/AIAdvocate/blob/main/docs/risk-register.md) tying each identified risk to a control and a monitoring signal.
+- Database: Supabase PostgreSQL. The project repository documents its access controls.
 - Privacy: no name, email, or account is collected. What is stored (saved bills, reactions, vote-alert subscriptions, and a push-notification token for users who allow notifications) is tied to an anonymous session. An address or ZIP typed into representative lookup goes to a geocoding provider and is not tied to the session.
 - Engineering value: scheduled ingestion with daily health alerting, vote syncing, bilingual summarization, semantic search, verification SQL, and a documented release process
-- Scale and scope, stated plainly: roughly 30 accounts at last count, on free-tier infrastructure. No external security review has been conducted.
 
 </details>
 
@@ -123,10 +119,9 @@ Turns a youth recreational league's registration export into balanced teams and 
 
 - Live: https://squadlogic.secureyour.tech/
 - Repo: https://github.com/JoelA510/SquadLogic
-- Stack: React, Vite, Supabase, PostgreSQL, Edge Functions, RBAC, RLS, Vitest, Playwright-BDD, pgTAP
+- Stack: React, Vite and Supabase PostgreSQL.
 - Operational value: replaces spreadsheet-heavy scheduling with structured import, generation, review, and publishing. A published game is pinned, so regenerating the schedule never moves it, and a game that cannot be placed is surfaced as time-TBD with a reason rather than dropped.
-- Engineering value: every scheduling change is run against an anonymized full-season regression corpus (567 published games across 9 Saturdays, 132 teams). State changes go through audited RPCs, CI is the only writer of database migrations, and six required checks gate every merge.
-- Status: v1.2.0 (October 2026) is the latest tagged release. Production deploys every merge, so the live site also runs the schedule-expansion work merged since (per-game publishing, games and practice schedule imports, paired practice days), which is not yet in a tagged release. No external security review has been conducted.
+- The repository documents scheduling behavior and its regression checks.
 
 </details>
 
@@ -176,17 +171,14 @@ Turn-based fantasy hex-strategy game that runs entirely in the browser: 2-4 seat
 
 ## Operations track record
 
-The software above is downstream of the day job, not a substitute for it.
-
 | Work | Detail |
 |---|---|
-| Export classification | HTSUS, Schedule B, and ECCN classification for robotics shipments across APAC/EMEA/LATAM, with audit-ready records behind every declaration |
-| Item database remediation | Leading the update of an outdated JD Edwards item database to current HTS codes, including Section 232 provisions (country of smelt, semiconductor performance thresholds): 984 items physically inspected, weighed, and classified as of September 2026, plus batch corrections across the remainder |
-| Shipping & receiving | Outbound international shipping across FedEx, UPS, DHL, Nippon Express, and CEVA with air waybills, bills of lading, and commercial invoices; delivery acceptance and parts release to engineers under J-SOX separation-of-duties controls; earlier, receiving pallet and roll freight at a Hayward freight facility; certified forklift operator |
-| Change control | Running log of corrected weights and HTS codes across a database of ~140,000 unique part numbers, with lookup tools that make erroneous ERP edits stand out and get reverted before they become customs holds |
-| Legacy automation | Self-taught IBM AS/400 Control Language; automated a month-end billing data-entry process from 16 person-hours (two people, eight hours each) down to a single five-hour review |
-| WMS rollout | Drove warehouse management system adoption from 2 of ~100 storage customers to standard warehouse-wide practice: initial intake of all stored goods, scan-log sync functions submitted to corporate IT, and training for the rest of the office |
-| Scheduling at scale | Board-level scheduling for a youth soccer club of ~1,400 players across ~144 teams: every season started on time, zero field double-bookings, zero conflicts for sole coaches of multiple teams |
+| Classification | Determine Schedule B for U.S. exports and HTSUS for U.S. imports. Research ECCN/EAR99 and provide Section 232 semiconductor and Section 122 Chapter 99 determinations to customs brokers. |
+| ERP item data | Completed mass uploads that added 21,443 descriptions, standardized 5,529 tariff-code formats and applied 217 documented corrections across approximately 66,000 classifiable items. |
+| Individual review | Separately researched and reclassified 1,090 parts. Measured weights were recorded for 737 of those parts. |
+| Documents and shipping | Authored controlled commercial-invoice and shipping-authorization forms. File EEI to AES through FedEx and process international shipments. |
+| Systems and continuity | Authored JD Edwards document requirements, reviewed output before release and supported manual labeling during a print-service outage. |
+| Legacy automation | An AS/400 month-end billing process went from two workers spending 16 person-hours to a single five-hour review. |
 
 ---
 
@@ -194,14 +186,10 @@ The software above is downstream of the day job, not a substitute for it.
 
 | Category | Tools and practices |
 |---|---|
-| Working languages | SQL, IBM AS/400 Control Language |
-| AI-augmented development | TypeScript, JavaScript, and C# — shipped via agent-directed workflows (FormWaypoint, AI Advocate, SquadLogic, Helmets Clash) |
-| Frontend | React, React Native, Expo, Vite, TanStack Query, Tailwind CSS |
-| Backend | Supabase, PostgreSQL, Edge Functions |
-| Data | SQL reporting, CSV/JSON/XLSX processing, ETL-style scripts, change logs, reconciliation workflows |
-| Security | RLS, RBAC, access-policy design, verification SQL, audit-ready SOPs, risk registers, Security+ foundation |
-| Testing | Vitest, Playwright, Playwright-BDD, pgTAP, axe-core, CI quality gates |
-| Operations | JD Edwards EnterpriseOne, AS/400, WMS workflows, export documentation, HTSUS, Schedule B, ECCN, Section 232, AES |
+| Project databases | Supabase PostgreSQL in AI Advocate and SquadLogic |
+| Operational data | JD Edwards item-data remediation, change-logged Excel tools, weights and carton selection |
+| Shipping | RFgen, parcel and freight workflows, Schedule B for exports, HTSUS for imports and EEI filing |
+| Documentation | Controlled shipping forms, a draft outbound-shipping work instruction and a Schedule B decision-register operating-model specification |
 
 ---
 
@@ -223,13 +211,7 @@ I am most aligned with roles that combine operations knowledge, systems thinking
 
 ## Selected certifications
 
-- CompTIA Security+
-- CompTIA A+
-- ISC2 Certified in Cybersecurity (CC)
-- AWS Certified Cloud Practitioner
-- Dangerous Goods: Lithium Cells & Batteries (Labelmaster; DOT 49 CFR, IATA DGR, IMDG), August 2026
-- Cybersecurity Pre-Apprenticeship, ITBiz Tech Academy (Class Salutatorian)
-- Google AI Essentials
+- Dangerous Goods: Lithium Cells & Batteries (Labelmaster Services; DOT 49 CFR, IATA/ICAO and IMDG).
 
 ---
 
