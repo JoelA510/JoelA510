@@ -86,9 +86,9 @@ STEPS = [
     ("agent", "3 Build", ["An agent writes", "the code under", "written rules"]),
     ("auto", "4 Gates", ["Types, lint,", "tests, build"]),
     ("agent", "5 Review", ["Adversarial,", "separate from", "the author"]),
-    ("human", "6 Merge", ["I approve once", "every check is", "green"]),
+    ("repo", "6 Merge", ["Follow the", "repository’s", "merge rules"]),
 ]
-ROLES = {"human": ("accent", "Mine to decide"), "agent": ("agent", "Agent"), "auto": ("auto", "Automated")}
+ROLES = {"human": ("accent", "Mine to decide"), "agent": ("agent", "Agent"), "auto": ("auto", "Automated"), "repo": ("auto", "Repository rules")}
 
 
 def process(t):
@@ -139,7 +139,7 @@ def process(t):
 # text, so it stays readable on a phone and to a screen reader.
 
 PROJECTS = [
-    ("formwaypoint", "FormWaypoint", "Export documentation", ["No backend", "MIT", "Windows app"]),
+    ("formwaypoint", "FormWaypoint", "Export documentation", ["Shipping forms", "MIT", "Windows app"]),
     ("ai-advocate", "AI Advocate", "Civic tech", ["Live", "English + Spanish"]),
     ("squadlogic", "SquadLogic", "Scheduling", ["Live", "Admin-only"]),
     ("agent-ready-template", "agent-ready-template", "Process", ["MIT", "Storybook"]),
@@ -171,9 +171,9 @@ def card(name, kind, tags):
 
 FLOW = [
     ("Invoice and", "packing list"),
-    ("Read on the", "machine"),
+    ("Read document", "fields"),
     ("Checked against", "printed totals"),
-    ("Carrier's own", "form filled"),
+    ("Prepare carrier", "paperwork"),
     ("Completed form,", "unsigned"),
 ]
 
